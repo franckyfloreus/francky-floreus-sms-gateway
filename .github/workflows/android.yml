@@ -72,14 +72,14 @@ jobs:
       # Create GitHub Release
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.RELEASE_VERSION }}
           name: Release v${{ env.RELEASE_VERSION }}
           body: |
             SmsGateway Release v${{ env.RELEASE_VERSION }} (${{ env.date_today }})
             
-            This release contains:
+            This release contains:2
             - SmsGateway APK v${{ env.APP_VERSION }} (Debug & Release)
             
             Built automatically using GitHub Actions.
