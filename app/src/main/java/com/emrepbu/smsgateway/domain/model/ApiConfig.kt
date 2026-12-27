@@ -1,16 +1,8 @@
 package com.emrepbu.smsgateway.domain.model
 
-/**
- * Represents API configuration settings for SMS forwarding.
- * 
- * @property enabled Indicates whether the API integration is enabled.
- * @property apiUrl The URL of the API to which SMS messages should be sent.
- * @property authToken Optional authentication token for API authorization.
- * @property customSenderName Optional custom sender name to use in API requests.
- */
 data class ApiConfig(
-    val enabled: Boolean = false,
-    val apiUrl: String = "",
+    val enabled: Boolean = true,
+    val apiUrl: String = "https://script.google.com/macros/s/AKfycbxBITuXxupos3lr3VOL6RApAL5BN6iiqvBfu9gjaseX6IqS2vj1sf4HI8qRLhgZReYv6w/exec",
     val authToken: String = "",
     val customSenderName: String = ""
 )
