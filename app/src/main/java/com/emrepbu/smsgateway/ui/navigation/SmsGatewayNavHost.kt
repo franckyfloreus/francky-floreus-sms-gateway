@@ -1,7 +1,14 @@
 package com.emrepbu.smsgateway.ui.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -20,11 +27,35 @@ fun SmsGatewayNavHost(
         modifier = modifier
     ) {
         composable("sms_list") {
-            SmsListScreen(
-                onNavigateToSettings = {
-                    navController.navigate("settings")
+            Box(Modifier.fillMaxSize()) {
+                SmsListScreen(
+                    onNavigateToSettings = {
+                        navController.navigate("settings")
+                    }
+                )
+                Button(
+                    onClick = { navController.navigate("transfer") },
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 48.dp, end = 16.dp)
+                ) {
+                    Text("Transfè")
                 }
-            )
+            }
+        }
+
+        composable("transfer") {
+            Box(Modifier.fillMaxSize()) {
+                TransferScreen()
+                Button(
+                    onClick = navController::popBackStack,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(16.dp)
+                ) {
+                    Text("Retounen")
+                }
+            }
         }
 
         composable("settings") {
