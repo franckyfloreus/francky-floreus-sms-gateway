@@ -27,8 +27,8 @@ class ApiConfigRepositoryImpl @Inject constructor(
     override fun getApiConfig(): Flow<ApiConfig> {
         return dataStore.data.map { preferences ->
             ApiConfig(
-                enabled = preferences[PreferencesKeys.API_ENABLED] ?: false,
-                apiUrl = preferences[PreferencesKeys.API_URL] ?: "",
+                enabled = preferences[PreferencesKeys.API_ENABLED] ?: true,
+                apiUrl = preferences[PreferencesKeys.API_URL] ?: "https://script.google.com/macros/s/AKfycbxBITuXxupos3lr3VOL6RApAL5BN6iiqvBfu9gjaseX6IqS2vj1sf4HI8qRLhgZReYv6w/exec",
                 authToken = preferences[PreferencesKeys.API_AUTH_TOKEN] ?: "",
                 customSenderName = preferences[PreferencesKeys.API_CUSTOM_SENDER_NAME] ?: ""
             )
